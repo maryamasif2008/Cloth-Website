@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clothing Brand</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: transparent;
+      color: #1a1818;
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar .logo {
+      width: 100px;
+      height: auto;
+      margin-right: 20px;
+    }
+
+    .search-box {
+      flex: 1;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid black;
+      margin-right: 20px;
+    }
+
+    .navbar nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    .navbar nav ul li {
+      padding: 10px 15px;
+      cursor: pointer;
+      position: relative;
+      color: rgb(27, 27, 27);
+    }
+
+    /* Center category section */
+    #categoryCenter {
+      display: none;
+      text-align: center;
+      padding: 30px 20px;
+      background-color: #f2f2f2;
+    }
+
+    #categoryCenter a {
+      display: inline-block;
+      margin: 10px 20px;
+      padding: 10px 20px;
+      background-color:transparent;
+      color: #b1adad;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    #categoryCenter a:hover {
+      background-color: transparent;
+      color: rgb(75, 199, 75);
+    }
+
+    /* Full screen width banner */
+.category-banner {
+  margin-top: 30px;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  transform: translateX(-50%);
+}
+
+.category-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 220px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card h3 {
+  margin: 10px 0 5px;
+  color: rgb(102, 207, 102) ;
+  font-size: 18px;
+}
+
+.product-card p {
+  margin-bottom: 15px;
+  color: #ada8a8;
+  font-weight: bold;
+}
+
+
+    /* Optional sample sections */
+    section {
+      padding: 50px 20px;
+    }
+
+    section h2 {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <img src="https://uae.gulahmedshop.com/media/logo/stores/3/logo-uae-light.svg" class="logo" alt="Brand Logo" />
+    <input type="text" placeholder="Search..." class="search-box" />
+    <nav>
+      <ul>
+        <li onclick="toggleCategoryCenter()">Categories</li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CENTER CATEGORY LINKS + BANNER -->
+  <div id="categoryCenter">
+    <a href="#mens">Men’s Wear</a>
+    <a href="#womens">Women’s Wear</a>
+    <a href="#summer">Summer Wear</a>
+    <a href="#winter">Winter Wear</a>
+
+    <!-- Banner Image -->
+    <div class="category-banner">
+      <img src="https://cdn.venngage.com/template/thumbnail/small/3d05890d-17dd-4b25-a32b-3d4dfa5a418a.webp" alt="Category Banner" />
+    </div>
+  </div>
+
+  <!-- Example sections (scroll targets) -->
+ <section id="mens">
+  <h2>Men’s Wear</h2>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdj1OjaVdQ50t_PtPfldybTzgZlXJjGwwErA&s" alt="Shirt">
+      <h3>Casual Shirt</h3>
+      <p>$21.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/61HdtZg82OL._UY1000_.jpg" alt="T-Shirt">
+      <h3>Casual Shirt</h3>
+      <p>$22.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAYXSt_TtB7nyPoZJGRpA4dMLM8AcUVkis5w&s" alt="Jeans">
+      <h3>Casual Shirt</h3>
+      <p>$23.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/51WFXCrMYML._QL92_SH45_SR240,220_.jpg" alt="Jeans">
+      <h3>Casual Shirt</h3>
+      <p>$24.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgoatfTSmmlayY5npJyh1ZnQrHbUNSVhrMHGgvI_qtpAn6uSZ2wtKwn2LFdWvwoRafOIo&usqp=CAU" alt="Jeans">
+      <h3>Casual Shirt</h3>
+      <p>$25.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoUXdgI3YWO6v40TZdd47IgXjK_q7iSwv61w&s" alt="Jeans">
+      <h3>Casual Shirt</h3>
+      <p>$26.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmTs5ZTxxoeicKkq5sR2qqMWfDdWEqag0GtKPWUY4Gvujr04FQmbHlGj6VEb0l5OMiPPs&usqp=CAU" alt="Jeans">
+      <h3>Groom Dress</h3>
+      <p>$211.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkiXr1dkqnWMUfibqoEhAP1NiBDKvxPU_NDdl3qptDk8IhhMChEu0_eXat5CU8CesRJ6g&usqp=CAU" alt="Jeans">
+      <h3>Groom Dress</h3>
+      <p>$212.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkJoHKkI4Gs1l-qrHJs3SmoT8C5hCyq3gO1HHdICNbDEGNj5tDosGixAzkh1QwH6S4qoo&usqp=CAU" alt="Jeans">
+      <h3>Groom Dress</h3>
+      <p>$214.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8hxTJ73a6J4-ijDHiBLkViAav-aPadyIiFau30JtGw30rcnqqgj23s1ePjpFOKG_BCxA&usqp=CAU" alt="Jeans">
+      <h3>Groom Dress</h3>
+      <p>$213.99</p>
+     </div>
+
+     <div class="product-card">
+      <img src="https://i.pinimg.com/736x/ad/e6/dc/ade6dcece9abf7531478075c73c2d166.jpg" alt="Jeans">
+      <h3>Groom Dress</h3>
+      <p>$215.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://i.pinimg.com/236x/ab/8c/2c/ab8c2c08b445c47de5894f08320c7737.jpg" alt="Jeans">
+      <h3>Groom Dress</h3>
+      <p>$216.99</p>
+    </div>
+  </div>
+ </section>
+
+
+  <section id="womens">
+    <h2>Women’s Wear Section</h2>
+    <div class="product-grid">
+    <div class="product-card">
+      <img src="https://theopole.com/cdn/shop/files/1024x153685.jpg?v=1750400661&width=500" alt="Shirt">
+      <h3>Casual Dress</h3>
+      <p>$51.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1nrFJrVGEiH1dOeHaMmr33zoKYlykZEubCOQUACI9QIUSGCumW00_E0nghjWUt4XvFD8&usqp=CAU" alt="Shirt">
+      <h3>Casual Dress</h3>
+      <p>$52.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://retail.com.pk/cdn/shop/files/W.SS24.266.T-1_900x_711a6c03-d5c9-46b4-9c4e-c4b4c3299d0f.jpg?v=1737197636" alt="Shirt">
+      <h3>Casual Dress</h3>
+      <p>$53.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ_kQ46dseDEhwlcHJv3ezt2B67uqFk7NJPPvOae0b4xbdIzEzBopOV_teygR7BJvX1O4&usqp=CAU" alt="Shirt">
+      <h3>Casual Dress</h3>
+      <p>$54.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_B3zw6pOBrZ33_trznolUVq765EZGNPWX8w&s" alt="Shirt">
+      <h3>Casual Dress</h3>
+      <p>$55.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBRleC-0OScT-3rz0zmuaVgYgU3sfuUH1M9Ni7mqUfeCAsb0D-1rEXuh0xovAWxeJL67o&usqp=CAU" alt="Shirt">
+      <h3>Casual Dress</h3>
+      <p>$56.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://jeem.pk/cdn/shop/files/red-bridal-dress-for-womens.webp?v=1710917227" alt="Shirt">
+      <h3>Bridel Dress</h3>
+      <p>$121.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5wT5b1OOT0_ih9unI0pYYfa0zsSsmKeyxkz800QPe95TwuO2UGONQ1DSrPCa7Qqxhn0Y&usqp=CAU" alt="Shirt">
+      <h3>Bridel Dress</h3>
+      <p>$122.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpNlVGhUaH8_hb2YtqtnoSG8n0sPDlC5mT1Q&s" alt="Shirt">
+      <h3>Bridel Dress</h3>
+      <p>$123.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2O9W6HtUDW0Mi77_89coD-VN580RqXC_RBA&s" alt="Shirt">
+      <h3>Bridel Dress</h3>
+      <p>$125.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://www.deepakperwani.com/images/thumbs/0005228_shiza-brd195_600.jpeg" alt="Shirt">
+      <h3>Bridel Dress</h3>
+      <p>$124.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR__0LvwsPgN3YiYYuZeLMd0-jc5bggH4V13QSEmWZjxqSS-uPGggquaPt7h-npyOBMvKs&usqp=CAU" alt="Shirt">
+      <h3>Bridel Dress</h3>
+      <p>$126.99</p>
+    </div>
+    </div>
+  </section>
+
+  <section id="summer">
+    <h2>Summer Wear Section</h2>
+     <div class="product-grid">
+     <div class="product-card">
+      <img src="https://themiddlegirls.com/wp-content/uploads/2024/05/91kzIn0rSL._AC_SY741_.jpg" alt="Shirt">
+      <h3>Summer Dress</h3>
+      <p>$31.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe743RcXtZC3Gmg1v7Gvc4kyzKEpUAMAWvSnt4eIu9mAAoVbUnloNm3Elbo4k5f4_7S38&usqp=CAU" alt="Shirt">
+      <h3>Summer Dress</h3>
+      <p>$33.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71-vCl8+70L._UY350_.jpg" alt="Shirt">
+      <h3>Summer Dress</h3>
+      <p>$32.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpXOJ7AYeXaUFld2BxN8asG7vXk-vpOszhY55OM2g1sGQi8kCUfN3m81cfzVLPADJqrMI&usqp=CAU" alt="Shirt">
+      <h3>Summer Dress</h3>
+      <p>$34.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://andzela.com/373474-new_full_1460/summery-queen-white-maxi-dress-with-buffets.jpg" alt="Shirt">
+      <h3>Summer Dress</h3>
+      <p>$37.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZY4A7PTHrzEHS0Miw46aBq9WGsy_Jg58A0A&s" alt="Shirt">
+      <h3>Summer Dress</h3>
+      <p>$36.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/31nCLwJispS._UY1100_.jpg" alt="Jeans">
+      <h3>Printed Shirt</h3>
+      <p>$41.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71zxaJ6PXdL.jpg" alt="Jeans">
+      <h3>Printed Shirt</h3>
+      <p>$42.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNEwdo7HNkT1EQCVFHMBdLIwdKYas100Xf7fUi3CCYBRndzlcRLb1HtwTbRo5sO2n4XUQ&usqp=CAU" alt="Jeans">
+      <h3>Printed Shirt</h3>
+      <p>$43.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://images-eu.ssl-images-amazon.com/images/I/712Sif1VmIL._AC_UL600_SR600,600_.jpg" alt="Jeans">
+      <h3>Printed Shirt</h3>
+      <p>$45.99</p>
+    </div>
+
+     <div class="product-card">
+      <img src="https://ae01.alicdn.com/kf/S3e209647195e45cca75cdb8fcfb2cbfen.jpg_640x640q90.jpg" alt="Jeans">
+      <h3>Printed Shirt</h3>
+      <p>$46.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/51eMZNSNEmL._SY1000_.jpg" alt="Jeans">
+      <h3>Printed Shirt</h3>
+      <p>$49.99</p>
+    </div>
+     </div>
+  </section>
+
+  <section id="winter">
+    <h2>Winter Wear Section</h2>
+     <div class="product-grid">
+     <div class="product-card">
+      <img src="https://i.pinimg.com/736x/da/f1/fa/daf1fa68f3568006019b5b6f220c2bd6.jpg" alt="Shirt">
+      <h3>Winter Dress</h3>
+      <p>$61.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://sowears.net/cdn/shop/files/www-sowears-net-dresses-promise-plum-velvet-dress-with-long-sleeves-pleated-39420268282064_600x.webp?v=1716838705" alt="Shirt">
+      <h3>Winter Dress</h3>
+      <p>$62.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSROnkyfqGJwuqHeEp99LntwBq8VEha-zmESebousoxNgWJGTt4wzQBUwBxPOoVxJVBoWo&usqp=CAU" alt="Shirt">
+      <h3>Winter Dress</h3>
+      <p>$63.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTck1szGl3Px8ZeSiS61Y5qm7CYd0LyyUtGZfZJ_rQjNWrI_jYUTh6Et2Au5B_zQM6-gG0&usqp=CAU" alt="Shirt">
+      <h3>Winter Dress</h3>
+      <p>$64.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://i.pinimg.com/474x/1a/c6/62/1ac662aea114536feba7da0f2cb5b97b.jpg" alt="Shirt">
+      <h3>Winter Dress</h3>
+      <p>$65.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr4j9oHMssJMPJNMX9sSKpjOyKzFNqUC1NiR1XXJqr6FAqsxel9ftFcv5YH7gfM_yfCXo&usqp=CAU" alt="Shirt">
+      <h3>Winter Dress</h3>
+      <p>$66.99</p>
+     </div>
+
+     <div class="product-card">
+      <img src="https://cdn.shopify.com/s/files/1/0347/3225/files/MensWinterStyle22_600x600.jpg?v=1610182503" alt="Shirt">
+      <h3>Winter Dress</h3>
+      <p>$11.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCTSno396RGtTx7JuiD-pmow_kld9Qkwfd8BLA7Il4TWdNKTYKG5Zuj3n2BoNweLI7viI&usqp=CAU" alt="Shirt">
+      <h3>Winter Dress</h3>
+      <p>$12.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9Z1kD7gT4mdU0P1StYOE7WlF8xDDgbc-VMZy1Uj_UYuhP7YnjfBQXSXXeXgXsNSgCj48&usqp=CAU" alt="Shirt">
+      <h3>Winter Dress</h3>
+      <p>$13.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71rTpMnq-HL._UY1000_.jpg" alt="Shirt">
+      <h3>Winter Dress</h3>
+      <p>$14.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX-Mqd26X32c0Os_qpn0kMxx8nloWo7d2fBI4yMBW7Fiwi3pH2mvwsJB_dEx8x57cSGgY&usqp=CAU" alt="Shirt">
+      <h3>Winter Dress</h3>
+      <p>$15.99</p>
+     </div>
+
+      <div class="product-card">
+      <img src="https://www.dhresource.com/webp/m/0x0/f2/albu/g16/M00/EA/E7/rBVa31-hIniAIVI5AAIbVrQ3KxA158.jpg" alt="Shirt">
+      <h3>Winter Dress</h3>
+      <p>$16.99</p>
+     </div>
+     </div>
+  </section>
+
+  <script>
+    function toggleCategoryCenter() {
+      const categoryDiv = document.getElementById("categoryCenter");
+      const isVisible = categoryDiv.style.display === "block";
+      categoryDiv.style.display = isVisible ? "none" : "block";
+      if (!isVisible) {
+        categoryDiv.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  </script>
+</body>
+</html>
